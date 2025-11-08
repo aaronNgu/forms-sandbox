@@ -1,46 +1,94 @@
-# Getting Started with Create React App
+# React Interview Practice - Dynamic Forms
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A minimal React + Vite setup for practicing dynamic form generation based on schema objects.
 
-## Available Scripts
+## Quick Start
 
-In the project directory, you can run:
+```bash
+npm run dev
+```
 
-### `npm start`
+Then open your browser to the URL shown (usually http://localhost:5173)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Your Task
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Implement the dynamic form rendering logic in `src/DynamicForm.jsx`. The form should:
 
-### `npm test`
+1. **Render different input types** based on the schema field type:
+   - `text` → `<input type="text">`
+   - `email` → `<input type="email">`
+   - `number` → `<input type="number">`
+   - `date` → `<input type="date">`
+   - `checkbox` → `<input type="checkbox">`
+   - `select` → `<select>` with options from schema
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. **Handle required fields** - Add the `required` attribute if field.required is true
 
-### `npm run build`
+3. **Manage form state** - Update formData when inputs change
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+4. **Display labels** - Show the label for each field
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Current Schema
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The default schema in `src/schemas.js`:
+- name (text, required)
+- email (email, required)
+- age (number, required)
+- department (select with options, required)
+- isManager (checkbox)
+- startDate (date)
 
-### `npm run eject`
+## Practice Different Scenarios
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Edit `src/schemas.js` to practice with different field combinations:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```javascript
+export const customSchema = {
+  username: {
+    type: 'text',
+    label: 'Username',
+    required: true,
+  },
+  bio: {
+    type: 'text',
+    label: 'Bio',
+    required: false,
+  },
+  // Add more fields...
+};
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Then update `src/App.jsx` to use your new schema:
+```javascript
+<DynamicForm schema={customSchema} />
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Tips
 
-## Learn More
+- Open the browser console to see form submissions
+- The CSS is already set up with `.form-field` classes
+- Start simple: get text inputs working first, then add other types
+- Think about how to handle checkboxes differently (boolean vs string values)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Project Structure
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+src/
+  ├── main.jsx          # Entry point
+  ├── App.jsx           # Main app component
+  ├── App.css           # Styling (ready to use)
+  ├── DynamicForm.jsx   # Your implementation goes here
+  └── schemas.js        # Practice schemas (easy to swap)
+```
+
+## Common Interview Follow-ups
+
+Once you have basic rendering working, you might be asked to add:
+- Form validation
+- Error messages
+- Default values
+- Conditional fields
+- Custom validators per field
+- Field dependencies
+
+Good luck! 🚀
