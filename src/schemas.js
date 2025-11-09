@@ -24,12 +24,17 @@ export const employeeSchema = {
   isManager: {
     type: 'checkbox',
     label: 'Is Manager',
-    required: false,
+    required: true,
   },
   startDate: {
     type: 'date',
     label: 'Start Date',
-    required: false,
+    required: true,
+  }, 
+  endDate: {
+    type: 'datetime-local',
+    label: 'End Date',
+    required: true,
   },
 };
 
