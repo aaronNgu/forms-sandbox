@@ -26,6 +26,15 @@ export const employeeSchema = {
     label: 'Is Manager',
     required: true,
   },
+  numberOfReports: {
+    type: 'number',
+    label: 'Number of reports',
+    when: {
+      isManager: {
+        is: true
+      }
+    },
+  },
   startDate: {
     type: 'date',
     label: 'Start Date',
