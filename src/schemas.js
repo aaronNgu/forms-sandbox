@@ -3,28 +3,28 @@ export const employeeSchema = {
   name: {
     type: 'text',
     label: 'Full Name',
-    required: true,
+   // required: true,
   },
   email: {
     type: 'email',
     label: 'Email Address',
-    required: true,
+    //required: true,
   },
   age: {
     type: 'number',
     label: 'Age',
-    required: true,
+    //required: true,
   },
   department: {
     type: 'select',
     label: 'Department',
     options: ['Engineering', 'Sales', 'HR'],
-    required: true,
+    //required: true,
   },
   isManager: {
     type: 'checkbox',
     label: 'Is Manager',
-    required: true,
+    //required: true,
   },
   numberOfReports: {
     type: 'number',
@@ -38,13 +38,21 @@ export const employeeSchema = {
   startDate: {
     type: 'date',
     label: 'Start Date',
-    required: true,
+    //required: true,
   }, 
   endDate: {
     type: 'datetime-local',
     label: 'End Date',
-    required: true,
+    //required: true,
   },
+  emergencyContact: {
+    type: "fieldArray",
+    label: "Emergency Contacts",
+    fields: {
+      name: { type: 'text', label: 'Name' },
+      phone: { type: 'text', label: 'Phone' },
+    }
+  }
 };
 
 // Add more schemas here to practice with different field combinations

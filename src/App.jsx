@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DynamicForm3 } from './DynamicForm3.tsx';
+import { DynamicForm4 } from './DynamicForm4.tsx';
 import { employeeSchema } from './schemas';
 import './App.css';
 
@@ -9,7 +9,7 @@ function App() {
   return (
     <div className="app">
       <main>
-        <DynamicForm3 schema={employeeSchema} onFormDataChange={setFormData} />
+        <DynamicForm4 schema={employeeSchema} onFormDataChange={setFormData} />
 
         <div className="form-data-display">
           <h2>Form Data:</h2>
